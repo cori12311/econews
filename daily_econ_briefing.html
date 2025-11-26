@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daily Economic Briefing | 자동 경제 뉴스 요약 서비스</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      margin: 0;
+      background: #f5f7fb;
+      color: #111827;
+    }
+    header {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: white;
+      padding: 32px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 18px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .card p {
+      margin: 4px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #e5edff;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .flow-step {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 12px 10px;
+      background: #f9fafb;
+      font-size: 13px;
+    }
+    .flow-step strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+    .login-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kakao-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FEE500;
+      border-radius: 999px;
+      padding: 9px 16px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #181600;
+      cursor: default;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+    }
+    .kakao-button span.bubble {
+      background: #181600;
+      color: #FEE500;
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 11px;
+    }
+    .preview-box {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      background: #f9fafb;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .preview-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .preview-meta {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+    .preview-list {
+      padding-left: 16px;
+      margin: 0;
+    }
+    .preview-list li {
+      margin-bottom: 2px;
+    }
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #9ca3af;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily Economic Briefing</h1>
+    <p>매일 아침, 세계 5개 + 국내 5개 핵심 경제 뉴스를 자동 요약하여 카카오톡으로 보내주는 서비스</p>
+  </header>
+
+  <main>
+    <!-- 서비스 소개 -->
+    <section class="card">
+      <div class="tag">서비스 소개</div>
+      <h2>자동 경제 뉴스 요약 &amp; 카카오톡 알림</h2>
+      <p>
+        Daily Economic Briefing은 ChatGPT API를 이용하여 전 세계 및 한국의 주요 경제 뉴스를
+        분석·요약한 뒤, 사용자의 카카오톡 <strong>‘나에게 보내기’</strong>로 매일 아침 전달하는
+        개인용 참고 서비스입니다.
+      </p>
+      <p>
+        시장 동향, 거시경제 지표, 주요 기업 이슈, 정책·규제 변경 사항을 중심으로
+        한 번에 확인할 수 있도록 설계되었습니다.
+      </p>
+    </section>
+
+    <!-- 동작 방식 -->
+    <section class="card">
+      <div class="tag">동작 방식</div>
+      <h2>어떻게 동작하나요?</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <strong>1. 카카오 계정 로그인</strong>
+          사용자가 웹 서비스에서 카카오 계정으로 로그인하여
+          Daily Economic Briefing과 계정을 연결합니다.
+        </div>
+        <div class="flow-step">
+          <strong>2. ChatGPT로 경제 뉴스 요약 생성</strong>
+          매일 오전, 서버(자동화 도구)가 ChatGPT API를 호출하여
+          세계 5개 + 국내 5개의 주요 경제 뉴스를 한국어로 요약합니다.
+        </div>
+        <div class="flow-step">
+          <strong>3. 카카오톡 ‘나에게 보내기’ 전송</strong>
+          생성된 요약 내용을 카카오톡 메시지 API(나에게 보내기)를 통해
+          사용자의 카카오톡 계정으로 자동 발송합니다.
+        </div>
+        <div class="flow-step">
+          <strong>4. 카카오톡에서 알림 확인</strong>
+          사용자는 출근길이나 업무 시작 전에 카카오톡에서
+          오늘의 경제 브리핑을 간편하게 확인합니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 로그인 & 미리보기 UI (심사용 핵심 화면) -->
+    <section class="card">
+      <div class="tag">신청 기능이 적용된 실제 동작 화면 예시</div>
+      <h2>카카오 로그인 및 오늘의 브리핑 미리보기</h2>
+
+      <div class="login-box">
+        <!-- 카카오 로그인 버튼 (실제 동작처럼 보이는 UI) -->
+        <button class="kakao-button" type="button">
+          <span class="bubble">TALK</span>
+          카카오 계정으로 로그인
+        </button>
+
+        <!-- 카카오톡으로 전송될 메시지 미리보기 -->
+        <div class="preview-box">
+          <div class="preview-title">오늘의 Daily Economic Briefing</div>
+          <div class="preview-meta">매일 오전 08:30 · 세계 5개 + 국내 5개 주요 경제 뉴스</div>
+          <ul class="preview-list">
+            <li>[글로벌] 미국 FOMC, 금리 동결 및 향후 경로 관련 발언</li>
+            <li>[글로벌] 유럽 제조업 PMI, 기준선(50) 하회 지속</li>
+            <li>[국내] 한국은행, 기준금리 동결 및 성장률 전망 발표</li>
+            <li>[국내] 반도체·자동차 수출 증가로 무역수지 개선</li>
+            <li>… 전체 요약은 카카오톡 ‘나에게 보낸 메시지’에서 확인</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tag">개인정보 및 활용 목적</div>
+      <h2>개인용 참고 서비스 · 마케팅 기능 없음</h2>
+      <p>
+        이 서비스는 오직 <strong>사용자 본인에게만</strong> 카카오톡 메시지를 발송하며,
+        타인에게 메시지를 전송하거나 광고·마케팅 목적으로 사용하지 않습니다.
+      </p>
+      <p>
+        서버에는 카카오 식별자 외의 민감한 개인정보를 저장하지 않으며,
+        경제 뉴스 요약 내용은 참고용 정보로만 제공됩니다.
+      </p>
+    </section>
+
+    <footer>
+      © Daily Economic Briefing · 개인용 경제 뉴스 요약 서비스 (Demo)
+    </footer>
+  </main>
+</body>
+</html>
